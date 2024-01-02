@@ -40,7 +40,5 @@ yggctl message-journal --format=json
         "worker_event": "<event>",
         "worker_name": "<name>",
     },
-    { ... },
-    { ... }
 ]
 ```
