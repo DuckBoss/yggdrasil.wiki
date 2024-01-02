@@ -1,4 +1,3 @@
-## Debugging worker events
 
 Worker events can be diagnosed and tracked by using the `message-journal` command in yggctl.
 The message journal displays a list of events emitted by workers.
@@ -7,10 +6,10 @@ The message journal displays a list of events emitted by workers.
 $ yggctl message-journal <opts>
 ```
 
-#### Message Journal Formatting
+## Message Journal Formatting
 The events can be displayed in the following formats:
 
-##### Table Formatting
+#### Table Formatting
 ```bash
 $ yggctl message-journal --format=table
 ```
@@ -19,13 +18,13 @@ $ yggctl message-journal --format=table
 | 0     | \<message-id\> | \<UTC time\> | \<name\> | \<response-to-id\> | \<event\> | \<data\> |
 | 1     | ... | ... | ... | ... | ... | ... |
 
-##### Text Formatting
+#### Text Formatting
 ```bash
 $ yggctl message-journal --format=text
 ```
 \<message-id\> : \<sent\> : \<UTC time\> : \<name\> : \<response-to-id\> : \<event\> : \<data\>
 
-##### JSON Formatting
+#### JSON Formatting
 ```bash
 yggctl message-journal --format=json
 ```
