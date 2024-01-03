@@ -58,9 +58,6 @@ The message journal can be displayed in the following formats:
  - Table Formatting
  - Text Formatting
  - JSON Formatting
-
-Examples of these formatting types are displayed below:
-
 #### Table Formatting
 ```bash
 $ yggctl message-journal --format=table
