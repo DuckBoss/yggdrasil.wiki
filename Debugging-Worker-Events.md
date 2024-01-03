@@ -6,6 +6,13 @@ The message journal displays a list of events emitted by workers.
 $ yggctl message-journal <opts>
 ```
 
+## Using the Message Journal
+The message journal can be enabled with `yggd` by specifying a file path to create and store a message journal sqlite database.
+The journal database stores worker events persistently between 
+```bash
+$ yggd ... --message-journal ~/myjournal.db
+```
+
 ## Message Journal Formatting
 The events can be displayed in the following formats:
 
