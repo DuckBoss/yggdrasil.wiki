@@ -95,3 +95,9 @@ $ yggctl message-journal --format=json
      ...
  ]
 ```
+## Additional Resources
+For additional usage information for message journal commands, please refer
+to the `--help` section of the message journal command using `yggctl`.
+```bash
+$ yggctl message-journal --help
+```
