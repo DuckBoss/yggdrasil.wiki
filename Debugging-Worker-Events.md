@@ -1,5 +1,5 @@
 
-Worker events can be diagnosed and tracked by using the `message-journal` command in yggctl.<br/>
+Worker events can be diagnosed and tracked by using the `message-journal` command in the `yggctl` cli tool.<br/>
 The message journal displays a list of events emitted by workers.
 
 ```bash
