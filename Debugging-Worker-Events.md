@@ -33,8 +33,8 @@ $ yggctl message-journal --persistent
 The journal can be filtered by a specific worker name using `--worker` or
 by a worker message id using `--message-id`.
 ```bash
-$ yggctl message-journal --worker <name>
-$ yggctl message-journal --message-id <id>
+$ yggctl message-journal --worker "<name>"
+$ yggctl message-journal --message-id "<id>"
 ```
 ### Filtering By Time
 The journal can be filtered to only display messages before/after/between UTC timestamps
