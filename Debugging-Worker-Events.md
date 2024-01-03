@@ -66,7 +66,6 @@ Examples of these formatting types are displayed below:
 $ yggctl message-journal --format=table
 ```
 ```
->
   MESSAGE # | MESSAGE ID    | SENT            | WORKER NAME   | RESPONSE TO      | WORKER EVENT | WORKER DATA
   0         | <message-id>  | <UTC timestamp> | <worker_name> | <response-to-id> | <event>      | <data> 
   1         | ...           | ...             | ...           | ...              | ...          | ...
