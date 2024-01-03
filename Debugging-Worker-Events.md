@@ -6,45 +6,93 @@ The message journal displays a list of events emitted by workers.
 $ yggctl message-journal <opts>
 ```
 
-## Using the Message Journal
+## Using The Message Journal
+### Enabling The Journal
 The message journal can be enabled with `yggd` by specifying a file path to create and store a message journal sqlite database.
-The journal database stores worker events persistently between 
 ```bash
 $ yggd ... --message-journal ~/myjournal.db
 ```
+### Displaying The Journal
+The message journal can be interacted with using the `yggctl` cli tool to
+display the message journal with filters and formatting options applied.
+```bash
+$ yggctl message-journal
+```
+
+## Filtering Journal Data
+The message journal can be filtered in multiple ways when being displayed.
+The current supported filtering operations are listed below:
+### Filtering By Session
+The journal database stores worker events persistently between sessions. By default,
+the message journal will display events from only the active session, but using the `--persistent` flag
+will output worker events from the active session and all previous sessions.
+```bash
+$ yggctl message-journal --persistent
+```
+### Filtering By Worker
+The journal can be filtered by a specific worker name using `--worker` or
+by a worker message id using `--message-id`.
+```bash
+$ yggctl message-journal --worker <name>
+$ yggctl message-journal --message-id <id>
+```
+### Filtering By Time
+The journal can be filtered to only display messages before/after/between UTC timestamps
+with a combination of the `--since` and `--until` options. 
+The UTC timestamps use the `YYYY-MM-DD HH:MM:SS` format.
+##### Example - Display messages since a UTC timestamp
+```bash
+$ yggctl message-journal --since "2024-01-01 00:00:00"
+```
+##### Example - Display messages up until a UTC timestamp
+```bash
+$ yggctl message-journal --until "2025-01-01 00:00:00"
+```
+##### Display messages between two UTC timestamps
+```bash
+$ yggctl message-journal --since "2024-01-01 00:00:00" --until "2025-01-01 00:00:00"
+```
 
 ## Message Journal Formatting
-The events can be displayed in the following formats:
+The message journal can be displayed in the following formats:
+ - Table Formatting
+ - Text Formatting
+ - JSON Formatting
 
-### Table Formatting
+Examples of these formatting types are displayed below:
+
+#### Table Formatting
 ```bash
 $ yggctl message-journal --format=table
 ```
+```bash
 | MESSAGE # | MESSAGE ID | SENT | WORKER NAME | RESPONSE TO | WORKER EVENT | WORKER DATA  |
-| ------------- |:-------------:|:-------------:|:-------------:|:-------------:|:-------------:| -----:|
+| --- |:----:|:---:|:---:|:---:|:---:| ---:|
 | 0     | \<message-id\> | \<UTC time\> | \<name\> | \<response-to-id\> | \<event\> | \<data\> |
 | 1     | ... | ... | ... | ... | ... | ... |
+```
 
-### Text Formatting
+#### Text Formatting
 ```bash
 $ yggctl message-journal --format=text
-```
-\<message-id\> : \<sent\> : \<UTC time\> : \<name\> : \<response-to-id\> : \<event\> : \<data\>
 
-### JSON Formatting
+> \<message-id\> : \<sent\> : \<UTC time\> : \<name\> : \<response-to-id\> : \<event\> : \<data\>
+> ...
+```
+#### JSON Formatting
 ```bash
-yggctl message-journal --format=json
+$ yggctl message-journal --format=json
 ```
-
-```json
-[
-    {
-        "message-id": "<message-id>",
-        "response_to": "<response-to-id>",
-        "sent": "<UTC time>",
-        "worker_data": "<data>",
-        "worker_event": "<event>",
-        "worker_name": "<name>",
-    },
-]
+```bash
+> [
+     {
+         "message-id": "<message-id>",
+         "response_to": "<response-to-id>",
+         "sent": "<UTC time>",
+         "worker_data": "<data>",
+         "worker_event": "<event>",
+         "worker_name": "<name>",
+     },
+     ...
+ ]
 ```
