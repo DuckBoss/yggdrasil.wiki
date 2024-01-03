@@ -65,11 +65,11 @@ Examples of these formatting types are displayed below:
 ```bash
 $ yggctl message-journal --format=table
 ```
-```bash
-| MESSAGE # | MESSAGE ID | SENT | WORKER NAME | RESPONSE TO | WORKER EVENT | WORKER DATA  |
-| --- |:----:|:---:|:---:|:---:|:---:| ---:|
-| 0     | \<message-id\> | \<UTC time\> | \<name\> | \<response-to-id\> | \<event\> | \<data\> |
-| 1     | ... | ... | ... | ... | ... | ... |
+```
+>
+  MESSAGE # | MESSAGE ID    | SENT            | WORKER NAME   | RESPONSE TO      | WORKER EVENT | WORKER DATA
+  0         | <message-id>  | <UTC timestamp> | <worker_name> | <response-to-id> | <event>      | <data> 
+  1         | ...           | ...             | ...           | ...              | ...          | ...
 ```
 
 #### Text Formatting
