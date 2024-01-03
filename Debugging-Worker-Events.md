@@ -1,5 +1,5 @@
 
-Worker events can be diagnosed and tracked by using the `message-journal` command in yggctl.
+Worker events can be diagnosed and tracked by using the `message-journal` command in yggctl.<br/>
 The message journal displays a list of events emitted by workers.
 
 ```bash
@@ -20,24 +20,24 @@ $ yggctl message-journal
 ```
 
 ## Filtering Journal Data
-The message journal can be filtered in multiple ways when being displayed.
+The message journal can be filtered in multiple ways when being displayed.<br/>
 The current supported filtering operations are listed below:
 ### Filtering By Session
-The journal database stores worker events persistently between sessions. By default,
-the message journal will display events from only the active session, but using the `--persistent` flag
+The journal database stores worker events persistently between sessions. <br/>
+By default the message journal will display events from only the active session, but using the `--persistent` flag
 will output worker events from the active session and all previous sessions.
 ```bash
 $ yggctl message-journal --persistent
 ```
 ### Filtering By Worker
-The journal can be filtered by a specific worker name using `--worker` or
+The journal can be filtered by a specific worker name using `--worker` or <br/>
 by a worker message id using `--message-id`.
 ```bash
 $ yggctl message-journal --worker "<name>"
 $ yggctl message-journal --message-id "<id>"
 ```
 ### Filtering By Time
-The journal can be filtered to only display messages before/after/between UTC timestamps
+The journal can be filtered to only display messages before/after/between UTC timestamps <br/>
 with a combination of the `--since` and `--until` options. 
 The UTC timestamps use the `YYYY-MM-DD HH:MM:SS` format.
 ##### Example - Display messages since a UTC timestamp
