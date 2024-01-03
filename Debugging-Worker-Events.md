@@ -72,7 +72,7 @@ $ yggctl message-journal --format=table
 ```bash
 $ yggctl message-journal --format=text
 
-> \<message-id\> : \<sent\> : \<UTC time\> : \<name\> : \<response-to-id\> : \<event\> : \<data\>
+> <message-id> : <sent> : <UTC timestamp> : <worker_name> : <response-to-id> : <event> : <data>
 > ...
 ```
 #### JSON Formatting
