@@ -48,7 +48,7 @@ $ yggctl message-journal --since "2024-01-01 00:00:00"
 ```bash
 $ yggctl message-journal --until "2025-01-01 00:00:00"
 ```
-##### Display messages between two UTC timestamps
+##### Example - Display messages between two UTC timestamps
 ```bash
 $ yggctl message-journal --since "2024-01-01 00:00:00" --until "2025-01-01 00:00:00"
 ```
