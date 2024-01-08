@@ -55,7 +55,7 @@ $ yggctl message-journal --since "2024-01-01 00:00:00" --until "2025-01-01 00:00
 
 ## Message Journal Formatting
 The message journal can be displayed in the following formats:
- - Table Formatting
+ - Table Formatting (Default)
  - Text Formatting
  - JSON Formatting
 #### Table Formatting
