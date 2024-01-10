@@ -17,7 +17,7 @@ $ yggctl listen --worker "<worker_name>" &> ~/example.txt
 ```
 ### Static observation
 Worker events can be tracked by using the `message-journal` command in the `yggctl` cli tool.<br/> 
-The message journal displays a static list of events emitted by workers in multiple formats (table/text/json) and provides ways to filter the displayed worker events.This method also persistently stores worker events in a local database file to maintain records of emitted events across multiple yggdrasil sessions. 
+The message journal displays a static list of events emitted by workers in multiple formats (table/text/json) and provides ways to filter the displayed worker events. This method also persistently stores worker events in a local database file to maintain records of emitted events across multiple yggdrasil sessions. 
 ```bash
 $ yggctl message-journal <opts>
 ```
