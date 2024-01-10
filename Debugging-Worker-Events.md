@@ -5,7 +5,7 @@ This page will describe the two primary methods of debugging events by using the
 
 ### Dynamic observation
 Worker events can be tracked in a minimal text-based format by using the `listen` command in the `yggctl` cli tool to observe worker events as they are emitted.<br/> Unlike using the message journal, this method streams worker events and does not provide options to filter events or display them in other formats.
-##### Example - Listening to worker events in the console
+##### Example - Streaming worker events to the console
 ```bash
 $ yggctl listen --worker "<worker_name>"
 > <worker-name>: <message-id>: <event>: <response-to-id>: <event-data>
