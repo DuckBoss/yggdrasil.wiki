@@ -1,5 +1,7 @@
 ## Debugging Methods
 This page will describe the two primary methods of debugging events by using the `yggctl` cli tool packaged with yggdrasil.<br/>
+ - Dynamic observation using the `listen` command
+ - Static observation using the `message-journal` command.
 
 ### Dynamic observation
 Worker events can be tracked in a minimal text-based format by using the `listen` command in the `yggctl` cli tool to observe worker events as they are emitted.<br/> Unlike using the message journal, this method streams worker events and does not provide options to filter events or display them in other formats.
