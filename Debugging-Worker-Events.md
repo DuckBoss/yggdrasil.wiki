@@ -1,5 +1,5 @@
 ## Debugging Methods
-This page will describe the two primary methods of debugging events by using the `yggctl` cli tool packaged with yggdrasil.<br/>
+This page will describe the two primary methods of debugging events by using the `yggctl` cli tool packaged with yggdrasil:
  - Dynamic observation using the `listen` command
  - Static observation using the `message-journal` command.
 
