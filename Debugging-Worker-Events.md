@@ -21,6 +21,7 @@ The message journal displays a static list of events emitted by workers in multi
 ```bash
 $ yggctl message-journal <opts>
 ```
+Additional information about the usage and configuration of the message journal display can be found below.
 
 ## Debugging With The Message Journal
 ### Enabling The Journal
