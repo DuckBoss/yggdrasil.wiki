@@ -1,12 +1,26 @@
+## Debugging Methods
+This page will describe the two primary methods of debugging events by using the `yggctl` cli tool packaged with yggdrasil.<br/>
 
-Worker events can be diagnosed and tracked by using the `message-journal` command in the `yggctl` cli tool.<br/>
-The message journal displays a list of events emitted by workers.
-
+### Dynamic observation
+Worker events can be tracked in a minimal text-based format by using the `listen` command in the `yggctl` cli tool to observe worker events as they are emitted.<br/> Unlike using the message journal, this method streams worker events and does not provide options to filter events or display them in other formats.
+##### Example - Listening to worker events in the console
+```bash
+$ yggctl listen --worker "<worker_name>"
+> <worker-name>: <message-id>: <event>: <response-to-id>: <event-data>
+```
+##### Example - Streaming worker events to a file
+```bash
+$ touch ~/example.txt
+$ yggctl listen --worker "<worker_name>" &> ~/example.txt 
+```
+### Static observation
+Worker events can be tracked by using the `message-journal` command in the `yggctl` cli tool.<br/> 
+The message journal displays a static list of events emitted by workers in multiple formats (table/text/json) and provides ways to filter the displayed worker events.<br/> This method also persistently stores worker events to maintain records of emitted events across multiple yggdrasil sessions. 
 ```bash
 $ yggctl message-journal <opts>
 ```
 
-## Using The Message Journal
+## Debugging With The Message Journal
 ### Enabling The Journal
 The message journal can be enabled with `yggd` by specifying a file path to create and store a message journal sqlite database.
 ```bash
@@ -52,7 +66,16 @@ $ yggctl message-journal --until "2025-01-01 00:00:00"
 ```bash
 $ yggctl message-journal --since "2024-01-01 00:00:00" --until "2025-01-01 00:00:00"
 ```
-
+### Combining Filters
+The message journal filtering options can be used together to create more useful journal outputs.
+##### Example - Filtering by worker and message id.
+```bash
+$ yggctl message-journal --worker "<name>" --message-id "<id>"
+```
+##### Example - Filtering by worker and time.
+```bash
+$ yggctl message-journal --worker "<name>" --since "2023-01-01 00:00:00" --until "2024-01-01 00:00:00"
+```
 ## Message Journal Formatting
 The message journal can be displayed in the following formats:
  - Table Formatting (Default)
